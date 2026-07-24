@@ -38,10 +38,10 @@ next places to look.
 
 ## Plugins
 
-- [[Plugins: SVG Images]] — SVG rendering with Batik
-- [[Plugins: JFreeChart]] — charts
-- [[Plugins: Latex]] — LaTeX math and content
-- [[Plugins: 1D 2D Barcode with ZXing]] — barcodes and QR codes
+- [Plugins: SVG Images](https://github.com/openhtmltopdf/openhtmltopdf/wiki/Plugins:-SVG-Images) — SVG rendering with Batik
+- [Plugins: JFreeChart](https://github.com/openhtmltopdf/openhtmltopdf/wiki/Plugins:-JFreeChart) — charts
+- [Plugins: Latex](https://github.com/openhtmltopdf/openhtmltopdf/wiki/Plugins:-Latex) — LaTeX math and content
+- [Plugins: 1D 2D Barcode with ZXing](https://github.com/openhtmltopdf/openhtmltopdf/wiki/Plugins:-1D-2D-Barcode-with-ZXing) — barcodes and QR codes
 
 ---
 
