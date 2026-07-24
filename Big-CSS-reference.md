@@ -1,5 +1,58 @@
 Hopefully, this page will expand to include descriptions of all CSS properties we support.
 
+## Colors
+
+A color value (used by `color`, `background-color`, `border-color`, and anywhere
+else a color is accepted) may be written as any of:
+
++ A named color (`red`, `rebeccapurple`, …) or `transparent`.
++ A hex color, either 3 or 6 hex digits: `#f00`, `#ff0000`. (4- and 8-digit hex
+  with alpha is **not** supported — use `rgba(...)` / `hsla(...)` for alpha.)
++ `rgb(...)` / `rgba(...)`.
++ `hsl(...)` / `hsla(...)` — [added in [#151](https://github.com/openhtmltopdf/openhtmltopdf/pull/151)].
++ `cmyk(...)` for direct CMYK output.
+
+### Alpha / transparency
+
+`rgba()` and `hsla()` (and the optional 4th argument of `rgb()` / `hsl()`) carry
+an **alpha** channel, so colors can be semi-transparent — on text, backgrounds,
+and both filled and stroked (dashed/dotted) borders. Overlapping translucent
+content is blended. Added in [#189](https://github.com/openhtmltopdf/openhtmltopdf/pull/189).
+
+The alpha argument is either a number from `0` (fully transparent) to `1` (fully
+opaque), or a percentage `0%`–`100%`.
+
+> Tip: for viewers that color-manage output, add an sRGB `OutputIntent`
+> (`PdfRendererBuilder.useColorProfile(...)`) so translucent colors display the
+> same way a browser shows the equivalent HTML.
+
+### `hsl()` / `hsla()` details
+
++ The **hue** is a number (degrees) or an angle with a unit: `deg`, `rad` or
+  `grad`. It wraps around, so `-90` and `270` are the same hue.
++ **Saturation** and **lightness** are percentages (or bare numbers read as
+  percentages); values outside `0%`–`100%` are clamped.
++ Both the legacy comma syntax and the modern space syntax are accepted, and the
+  alpha may be given as a 4th value.
+
+### Syntax description
+
+| Function | Syntax |
+| -------- | ------ |
+| `rgb()` / `rgba()` | `rgb(<0-255>, <0-255>, <0-255>)` with an optional 4th alpha argument (`0`–`1` or `0%`–`100%`) |
+| `hsl()` / `hsla()` | `hsl(<hue>, <saturation%>, <lightness%>)` where hue is a number or `deg`/`rad`/`grad` angle, plus an optional 4th alpha argument |
+| `cmyk()` | `cmyk(<c>, <m>, <y>, <k>)` with each component `0`–`1` |
+
+### Examples
+
+````css
+h1     { color: hsl(210, 65%, 30%); }         /* legacy comma syntax          */
+h2     { color: hsl(3.6rad 65% 30%); }        /* modern syntax, radian hue    */
+mark   { background-color: rgba(255, 235, 0, 0.35); }   /* translucent highlight */
+.faded { color: hsla(0, 0%, 0%, 50%); }       /* 50% black                    */
+.note  { border: 2px dashed rgb(200, 30, 30, 0.5); }    /* translucent border  */
+````
+
 ## Background properties
 
 + The following background properties are supported: `background-color`, `background-image`, `background-repeat`, `background-attachment`, `background-position`, `background-size` and the shorthand `background` property.
@@ -18,7 +71,7 @@ Hopefully, this page will expand to include descriptions of all CSS properties w
 
 | Property | Syntax |
 | -------- | ------ |
-| `background-color` | Hex or `rgb(...)` or `cmyk(...)` color or `transparent` |
+| `background-color` | Any [color value](#colors) — named, hex, `rgb()`/`rgba()`, `hsl()`/`hsla()`, `cmyk()` or `transparent` |
 | `background-image` | One or more `url(...)` or `linear-gradient(...)` values separated by commas or `none` |
 | `background-repeat` | One or more of `repeat`, `repeat-x`, `repeat-y` or `no-repeat` separated by commas |
 | `background-attachment` | One or more of `scroll`. `fixed` is removed and not supported as of version 1.0.7. |
