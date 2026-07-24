@@ -183,6 +183,33 @@ Result: every page shows the column titles; pages after the first show
 *Carried forward* with the value carried out; the first page has no brought-forward
 row and the last page has no carried-forward foot, and neither leaves a gap.
 
+### What it renders
+
+**First page — header without the *Brought forward* row (it flows straight into the
+first item; one more row fits):**
+
+<img width="529" alt="Table header on the first page, without a brought-forward row" src="https://github.com/user-attachments/assets/37108734-8986-461d-be8d-18f03660a938" />
+
+**First page — footer with the *Carried forward* value:**
+
+<img width="529" alt="Table footer on the first page, showing carried forward" src="https://github.com/user-attachments/assets/96796403-a711-4e87-b6cd-4d7ca923d7f1" />
+
+**Second page — header now shows *Brought forward* (equal to the previous page's
+carried-forward value):**
+
+<img width="529" alt="Table header on the second page, showing brought forward" src="https://github.com/user-attachments/assets/b2b9cf64-3196-4695-90b7-c9fb7aae79b9" />
+
+**Continuation pages — both *Brought forward* (top) and *Carried forward* (bottom):**
+
+<img width="529" alt="Table header and footer on a continuation page" src="https://github.com/user-attachments/assets/0f559104-1327-4983-bfee-12125949563b" />
+
+**Last page — no *Carried forward* footer; the grand-total table takes over,
+sitting right after the last item:**
+
+<img width="529" alt="End of the table on the last page, without a footer, followed by the totals table" src="https://github.com/user-attachments/assets/cc623371-044d-4565-b809-1e01b825a1d3" />
+
+*(Screenshots from [PR #197](https://github.com/openhtmltopdf/openhtmltopdf/pull/197).)*
+
 ---
 
 ## Notes and limitations
