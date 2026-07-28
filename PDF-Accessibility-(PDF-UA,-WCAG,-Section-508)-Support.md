@@ -130,7 +130,7 @@ This project is now able to produce PDF documents which are accessible to screen
 + Content in page margins and fixed position elements is marked as pagination artefacts so avoid putting critical information in such places.
 + If using background colors or images, remember to use a good contrast for text over them.
 + Images and other replaced elements like SVG are required to have an `alt` attribute with alternate text.
-+ Links are required to have a `title` attribute with a description of the link target.
++ Links are required to have a `title` attribute with a description of the link target. This becomes the link annotation's `/Contents` entry, which PDF/UA-1 clause 7.18 requires. Without a `title` the description falls back to the link's visible text, then — from version `1.1.60` — to the `alt` of an image inside the link, and finally to the URI itself. That fallback chain means an image-only link (an `a` whose only child is an `img`) is described by the image's alt text rather than by the raw URI, but a `title` remains the better description.
 + PDF/UA prohibits the use of built-in fonts so make sure to provide a font and specify it for the `body` element and any page margin rules (eg. `@top-center`).
 + Avoid using `overflow:hidden`. The PDF specification makes it very hard to include clips in tagged content and this implementation is not expected to be clip compatible.
 + Avoid using transforms in content (you can use them in running boxes such as the page margin and fixed position elements).

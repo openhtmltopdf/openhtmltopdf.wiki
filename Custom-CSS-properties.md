@@ -1,7 +1,7 @@
 ### -fs-table-paginate: paginate
 This property will paginate a table by repeating the `thead` and `tfoot` elements on every page where the table rows appear. There is a [paginated table sample](https://sandbox.openhtmltopdf.com/?file=paginated-table.htm) at the sandbox. Sadly, there are some known bugs with this property, especially with nested tables. It is best used with the `-fs-page-break-min-height` property to avoid the `thead` sitting on a page by itself.
 
-For carrying a running value (e.g. a running total) across the pages of such a table, and for hiding the header/footer rows that only apply in the middle, see [[Paginated table carry-over and fragments]] — `-fs-running-attr(...)` and the `:-fs-first-fragment` / `:-fs-last-fragment` pseudo-classes. 🚧 *In review ([PR #197](https://github.com/openhtmltopdf/openhtmltopdf/pull/197)).*
+For carrying a running value (e.g. a running total) across the pages of such a table, and for hiding the header/footer rows that only apply in the middle, see [[Paginated table carry-over and fragments]] — `-fs-running-attr(...)` and the `:-fs-first-fragment` / `:-fs-last-fragment` pseudo-classes. *Available from version `1.1.63`.*
 
 
 ### -fs-page-break-min-height: 1.5cm

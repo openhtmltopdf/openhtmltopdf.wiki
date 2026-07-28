@@ -26,7 +26,7 @@ next places to look.
 - [[Custom CSS properties]] — the proprietary `-fs-*` properties
 - [[Page features]] — page size, margins and margin boxes
 - [[Cut off page support]] — content on horizontally cut-off (overflow) pages
-- [[Paginated table carry-over and fragments]] — running carry-over totals and first/last-page control for repeated table headers/footers &nbsp;🚧 *in review*
+- [[Paginated table carry-over and fragments]] — running carry-over totals and first/last-page control for repeated table headers/footers
 - [[Form Controls]] — interactive PDF form fields
 
 ## Output &amp; standards
@@ -42,8 +42,3 @@ next places to look.
 - [Plugins: JFreeChart](https://github.com/openhtmltopdf/openhtmltopdf/wiki/Plugins:-JFreeChart) — charts
 - [Plugins: Latex](https://github.com/openhtmltopdf/openhtmltopdf/wiki/Plugins:-Latex) — LaTeX math and content
 - [Plugins: 1D 2D Barcode with ZXing](https://github.com/openhtmltopdf/openhtmltopdf/wiki/Plugins:-1D-2D-Barcode-with-ZXing) — barcodes and QR codes
-
----
-
-*🚧 Pages marked “in review” document features that are merged into a pull request
-but not yet released; their names and behaviour may still change.*

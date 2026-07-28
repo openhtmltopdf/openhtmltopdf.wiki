@@ -1,4 +1,4 @@
-**NOTE**: This documentation is correct as of version 1.0.5.
+**NOTE**: This documentation was written for version 1.0.5. Later changes are noted in the sections they apply to.
 
 ## Maven Artifact
 ````xml
@@ -69,6 +69,17 @@ This example shows how to output to a continuous single page:
 ## Fonts
 
 If `builder.useEnvironmentFonts(true)` is called system fonts will be available to be used and a serif font will be used if no other font is specified. Using this setting is not generally recommended as fonts will typically differ between development machines and servers. Rather, the user should add fonts via the builder or `@font-face` rules.
+
+## SVG
+
+The SVG plugin works with Java2D output too — register it on the builder with
+`builder.useSVGDrawer(new BatikSVGDrawer())`. As of version `1.1.64` this covers SVGs used
+as a CSS image (`background-image`, `list-style-image`) as well as `svg` and `img`
+elements. See [Plugins: SVG Images](https://github.com/openhtmltopdf/openhtmltopdf/wiki/Plugins:-SVG-Images).
+
+Note that `Java2DRendererBuilder`, unlike `PdfRendererBuilder`, does not hand
+programatically added fonts to the SVG plugin — use `@font-face` for fonts used inside
+SVG content. See the [fonts page](Fonts#svg-fonts).
 
 ## Page Size
 

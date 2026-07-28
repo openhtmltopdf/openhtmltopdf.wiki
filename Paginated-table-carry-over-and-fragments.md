@@ -1,7 +1,5 @@
-> 🚧 **In review — not yet released.** These features are implemented in
-> [PR #197](https://github.com/openhtmltopdf/openhtmltopdf/pull/197) and have not
-> been released in any version yet. The names and behaviour may still change
-> before release. This page documents the pull request as it stands.
+> **Available from version `1.1.63`**, implemented in
+> [PR #197](https://github.com/openhtmltopdf/openhtmltopdf/pull/197).
 
 # Carry-over values and fragment control for paginated tables
 

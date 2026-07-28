@@ -62,17 +62,18 @@ mark   { background-color: rgba(255, 235, 0, 0.35); }   /* translucent highlight
 + The `background` shorthand property also does not accept a background size. Therefore, it is recommended to use the primitive properties rather than the shorthand `background` property.
 + Background properties can be used in `@page` at-rules.
 + The `linear-gradient(...)` function can be used as an image (support of the standard is pretty complete). There is no support for other gradients.
++ As of version `1.1.64`, an SVG can be used as a background image and stays vector art. This needs the SVG plugin to be registered — see [Plugins: SVG Images](https://github.com/openhtmltopdf/openhtmltopdf/wiki/Plugins:-SVG-Images#svg-as-a-css-image) for the details, including data URIs and how an SVG without a size of its own is sized.
 
 ### Issues
 + Background images are currently not cached between elements so will be fetched and embedded multiple times if required.
-+ When using repeating background images, a PDF instruction is included for each image iteration, so be careful not to use too small images.
++ When using repeating background images, a PDF instruction is included for each image iteration, so be careful not to use too small images. This does not apply to SVG backgrounds as of version `1.1.64`: the artwork is drawn once and stamped for each tile.
 
 ### Syntax description
 
 | Property | Syntax |
 | -------- | ------ |
 | `background-color` | Any [color value](#colors) — named, hex, `rgb()`/`rgba()`, `hsl()`/`hsla()`, `cmyk()` or `transparent` |
-| `background-image` | One or more `url(...)` or `linear-gradient(...)` values separated by commas or `none` |
+| `background-image` | One or more `url(...)` or `linear-gradient(...)` values separated by commas or `none`. A `url(...)` may point at a raster image, or (from version `1.1.64`, with the SVG plugin registered) at an SVG, either as a `.svg` file or as an `image/svg+xml` data URI |
 | `background-repeat` | One or more of `repeat`, `repeat-x`, `repeat-y` or `no-repeat` separated by commas |
 | `background-attachment` | One or more of `scroll`. `fixed` is removed and not supported as of version 1.0.7. |
 | `background-position` | One or more of the two value syntax where first is x and second is y. Valid values for x include `left`, `center`, `right` and `auto`. For y they include `top`, `center`, `bottom` and `auto`. A percentage or length (`px`, `cm`, etc) can also be used for x and y. If only one value is supplied the other (y unless the first is `top` or `bottom`) is assumed to be `center`. Negative values are not allowed and the four value relative syntax is not supported. |

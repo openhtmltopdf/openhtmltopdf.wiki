@@ -81,10 +81,14 @@ This example shows using all four of the Noto Serif (by Google) font types:
 ````
 
 ## SVG fonts
-+ Currently, if using the SVG support plugin, all fonts from ```@font-face``` blocks will be **additionally** loaded for use by the SVG graphics. Programatically added fonts are not used by SVG.
++ Currently, if using the SVG support plugin, all fonts from ```@font-face``` blocks will be **additionally** loaded for use by the SVG graphics.
++ Programatically added fonts are also handed to the SVG plugin by `PdfRendererBuilder`. Fonts added as a ```File``` have been passed on for a long time; fonts added as a stream (```useFont(FSSupplier<InputStream>, ...)```) were silently ignored by SVG until version `1.1.61` ([#23](https://github.com/openhtmltopdf/openhtmltopdf/issues/23)) — before that the content fell back to a default font.
++ A stream supplier that feeds both the document and SVG content is asked for a stream **once per consumer**, so it must be able to produce a fresh stream on each call.
++ `Java2DRendererBuilder` does not pass programatically added fonts to the SVG plugin — with the Java2D output device, use ```@font-face``` for SVG fonts.
 
 ## MathML fonts
-+ If using the MathML support plugin, fonts specified in any ```math``` element's ```font-family``` style and provided by ```@font-face``` blocks will be **additionally** loaded for use by MathML objects. Programatically added fonts are not used for MathML.
++ If using the MathML support plugin, fonts specified in any ```math``` element's ```font-family``` style and provided by ```@font-face``` blocks will be **additionally** loaded for use by MathML objects.
++ As with SVG (above), `PdfRendererBuilder` also passes programatically added fonts to the MathML plugin, streams included from version `1.1.61`.
 + It is recommended that the STIX fonts package be used for MathML objects. [Download STIX fonts in TrueType format](https://github.com/danfickle/openhtmltopdf/issues/161#issuecomment-365844595).
 
 ## Font performance tips

@@ -38,7 +38,70 @@ public static void main(String... args) throws Exception {
 + For info on using fonts with SVG, see [fonts page](Fonts).
 + From RC15, if you have the SVG plugin loaded and an external image ends with ```.svg``` it will be rendered as SVG.
 
-## SVG sizing
+## SVG as a CSS image
+
+From version `1.1.64` an SVG can be used wherever CSS takes an image, not only in a
+```svg``` or ```img``` element. It stays vector art rather than being rasterized:
+
+````css
+div.logo {
+  background-image: url(images/logo.svg);
+}
+ul.ticks {
+  list-style-image: url(images/tick.svg);
+}
+div.inline {
+  /* A percent encoded data URI. */
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='20'%20height='20'%3E%3Ccircle%20cx='10'%20cy='10'%20r='8'%20fill='none'%20stroke='%23cc0000'%20stroke-width='2'/%3E%3C/svg%3E");
+}
+````
+
++ Works for ```background-image```, ```list-style-image``` and ```img```, with both
+  output devices (PDF and Java2D).
++ **The SVG plugin must be registered**, via ```builder.useSVGDrawer(new BatikSVGDrawer())```.
+  Without it the SVG is skipped and the reason is logged once, rather than being reported
+  as an unrecognized image format for every box it would have been painted in.
++ An SVG is recognized by a ```.svg``` extension (a query string or fragment is ignored,
+  so ```logo.svg?v=2``` works), by an ```image/svg+xml``` data URI, or — for a resource
+  whose URI gives nothing away, such as one served by a script — by sniffing the start of
+  the content for an ```svg``` element.
++ **Data URIs** are supported in both flavours: base 64 encoded, and plain
+  percent encoded (```data:image/svg+xml,<svg ...>```), which is the form usually used for
+  small inline images in CSS. Before `1.1.64` the plain flavour was never percent decoded,
+  so it did not work even in an ```img``` element. Decoding is lenient, so the unencoded
+  percent signs that inline SVGs are full of survive.
++ Remember that the document is parsed as XML, so a data URI written into a ```style```
+  element (rather than an external stylesheet) must not contain a raw ```<```. Percent
+  encode it as ```%3C```, escape it as ```&lt;```, or use the base 64 form.
++ A repeating background is drawn once and stamped for each tile, so a tiled SVG
+  background does not grow the PDF per tile.
++ Third party ```SVGDrawer``` implementations that do not implement the new
+  ```buildStandaloneSVGImage``` method keep working for replaced elements; a CSS image is
+  skipped with a log message.
+
+### Sizing an SVG used as a CSS image
+
+Icons are commonly written with no size of their own — percentages, or a ```viewBox```
+and nothing else. Such an SVG is given the size CSS says it should have, as a browser
+would:
+
++ it is first given the *default object size* — the area it is painted into, i.e. the
+  background positioning area — with the ```viewBox``` ratio preserved, so the image is
+  drawn as large as it fits without changing shape (i.e. ```contain```). With no
+  ```viewBox``` it simply fills the area.
++ ```background-size``` is then applied on top and wins, exactly as for a raster image.
+
+The viewport is set to the resulting size, so percentages *inside* the SVG resolve
+against it. An SVG that carries an absolute ```width``` and ```height``` is used at that
+size, as before.
+
+A ```width``` or ```height``` **attribute on the SVG root** must be an absolute length
+here: there is no element behind a CSS image for a relative unit such as ```2em``` to be
+resolved against, so it is ignored with a warning and the default size is used. Give the
+SVG a ```viewBox``` or an absolute width and height to avoid this. A percentage is fine —
+it simply means the SVG has no size of its own, which is the case handled above.
+
+## SVG sizing (replaced elements)
 + The size of the SVG box is determined by CSS and attributes in the following order, from highest priority to lowest:
   + `min-width`/`min-height` CSS properties
   + ```max-width```/```max-height``` CSS properties
