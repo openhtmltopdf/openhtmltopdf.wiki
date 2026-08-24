@@ -190,7 +190,7 @@ the pattern and this edge.)
     width: 100%;
     border-collapse: collapse;
     -fs-table-paginate: paginate;
-    -fs-page-break-min-height: 1cm;   /* don't leave the head stranded */
+    -fs-page-break-min-height: 1cm;   /* show at least 1cm of the table before a break */
   }
   table.items tr, table.items thead, table.items tfoot { page-break-inside: avoid; }
 

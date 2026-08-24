@@ -368,6 +368,13 @@ By default, the first running element **on a page** specified with the matching 
 </html>
 ````
 
+## Table headers and page breaks
+
+Two defaults keep table headers attached to their rows:
+
++ *Since `1.1.78`:* a table whose first body row does not fit on the current page is moved to the next page as a whole. Previously the `thead` could be left stranded at the foot of a page with no body row beneath it (for `-fs-table-paginate` tables the repeated header additionally showed again on the next page).
++ *Since `1.1.79`:* the default stylesheet contains `thead { page-break-inside: avoid; }`, so a header row group is never split across a page boundary. To restore the old behavior, set `thead { page-break-inside: auto; }` in your own stylesheet.
+
 ## Open issues
 + [#238](https://github.com/danfickle/openhtmltopdf/issues/238) ```page:last``` is not supported. Support could be complicated by the fact that empty pages are removed late in the rendering process.
 + <s>[#233](https://github.com/danfickle/openhtmltopdf/issues/233) White page added with named page.</s> - Add a CSS rule: `body { margin-top: 0; }` as a simple workaround.
