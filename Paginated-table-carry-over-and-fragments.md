@@ -1,5 +1,8 @@
 > **Available from version `1.1.63`**, implemented in
 > [PR #197](https://github.com/openhtmltopdf/openhtmltopdf/pull/197).
+> The *totals inside the table* pattern and the flush-edge guarantee below are
+> available from version `1.1.76`,
+> [PR #218](https://github.com/openhtmltopdf/openhtmltopdf/pull/218).
 
 # Carry-over values and fragment control for paginated tables
 
@@ -93,9 +96,9 @@ properties apply).
    Target the ROW, not the thead — the column titles must stay on page 1. */
 table thead tr.brought:-fs-first-fragment { display: none; }
 
-/* Drop the whole carried-forward foot on the last page, where a grand-total
-   block below the table takes over. */
-table tfoot:-fs-last-fragment { display: none; }
+/* Drop the whole carried-forward foot on the last page, where the totals
+   take over. Scope the rule to the carry foot (see the pattern below). */
+table tfoot.carry:-fs-last-fragment { display: none; }
 ```
 
 Head and foot are treated differently on purpose: the `thead` also carries the
@@ -109,11 +112,69 @@ carry-forward scaffolding, so you can drop the whole section.
 Hiding an edge row does **not** leave a reserved gap:
 
 - **Footer on the last page** — the table shrinks by the hidden footer's height,
-  so whatever follows the table (e.g. a grand-total block) moves up to sit right
+  so whatever follows (the totals section, closing text) moves up to sit right
   after the last item.
 - **Brought-forward row on the first page** — the body flows up over the hidden
   row on the first page, so **one more row fits there**, while the row still
   appears normally on the continuation pages.
+
+---
+
+## Keep the whole carry chain inside the table
+
+The one rule that makes the pattern robust: **anything that takes part in the
+carry chain must be table content.**
+
+A grand-total block that merely *follows* the table sits outside the chain, and
+that has a sharp edge. When the block does not fit under the last item row,
+ordinary block pagination moves the *block* to the next page — but the *table*
+does not break. The table's last page still counts as its last fragment, so the
+carried-forward foot is suppressed there, and the totals land on a page that no
+brought-forward row annotates. The result is an invoice whose sums appear on a
+page with no carry-over at all.
+
+Put the totals into the table instead, as a trailing section after the items:
+
+```html
+<tbody class="totals">
+  <tr><td colspan="3"></td><td>Net total</td><td class="sum">30 818.95</td></tr>
+  <tr><td colspan="3"></td><td>VAT 20 %</td><td class="sum">6 163.79</td></tr>
+  <tr><td colspan="3"></td><td>Total due</td><td class="sum">36 982.74</td></tr>
+</tbody>
+```
+
+Now, when the totals do not fit, it is the *table* that breaks: the previous
+page keeps its carried-forward foot (it is no longer the last fragment), the
+next page opens with the repeated head whose brought-forward row shows the
+carried value, and the totals render below it. The chain closes on every page.
+
+Details worth knowing:
+
+- A second `<tfoot>` behaves identically: only the **first** footer group in
+  document order becomes the repeating footer; every further one is laid out as
+  a plain body section, in document order. `<tbody class="totals">` is simply
+  the HTML5-valid spelling of the same thing.
+- **Order matters.** The carry `tfoot` must be the first footer group in the
+  file, and the totals section must come *after* the item `tbody`.
+- **Scope the last-fragment rule to the carry foot**
+  (`tfoot.carry:-fs-last-fragment`) — a bare `tfoot:-fs-last-fragment` would
+  also hide totals spelled as a second tfoot.
+- The totals cells take part in the table's column grid; `colspan` places the
+  labels, which aligns the amounts under the items' amount column for free.
+- Give the totals section `page-break-inside: avoid` so it moves as one block.
+
+### The flush edge
+
+If the items plus totals end exactly at a page's bottom edge, there is no room
+left for the hidden carried-forward foot's natural position. The engine
+guarantees this cannot produce artifacts: a footer hidden via
+`:-fs-last-fragment` never opens a page fragment of its own. The last page
+carrying actual table content counts as the last fragment — no phantom page
+showing just a repeated header, no carried-forward line under the totals, no
+blank trailing page. (Guaranteed since
+[PR #218](https://github.com/openhtmltopdf/openhtmltopdf/pull/218); the visual
+tests `invoice-multi-page-tall.html` and `invoice-multi-page-flush.html` pin
+the pattern and this edge.)
 
 ---
 
@@ -137,16 +198,17 @@ Hiding an edge row does **not** leave a reserved gap:
   table.items thead tr.brought td.sum::after {
       content: -fs-running-attr(data-running-sum, start);
   }
-  table.items tfoot tr.carried td.sum::after {
+  table.items tfoot.carry tr.carried td.sum::after {
       content: -fs-running-attr(data-running-sum, last);
   }
 
   /* Drop the rows that don't apply on the edge pages. */
   table.items thead tr.brought:-fs-first-fragment { display: none; }
-  table.items tfoot:-fs-last-fragment             { display: none; }
+  table.items tfoot.carry:-fs-last-fragment       { display: none; }
 
-  /* The grand total is a separate table so it renders exactly once. */
-  table.totals { page-break-inside: avoid; }
+  /* The totals are table content (see the rule above); they render once, at
+     the table's end, and move as one block. */
+  table.items tbody.totals { page-break-inside: avoid; }
 </style>
 </head>
 <body>
@@ -157,7 +219,7 @@ Hiding an edge row does **not** leave a reserved gap:
         <td>Brought forward</td><td class="sum"></td>
       </tr>
     </thead>
-    <tfoot>
+    <tfoot class="carry">
       <tr class="carried">
         <td>Carried forward</td><td class="sum"></td>
       </tr>
@@ -167,10 +229,9 @@ Hiding an edge row does **not** leave a reserved gap:
       <tr><td>Item 2</td><td class="sum" data-running-sum="3 352.00">2 196.00</td></tr>
       <!-- ... many more rows ... -->
     </tbody>
-  </table>
-
-  <table class="totals">
-    <tr><td>Total</td><td>30 818.95</td></tr>
+    <tbody class="totals">
+      <tr><td>Total</td><td class="sum">30 818.95</td></tr>
+    </tbody>
   </table>
 </body>
 </html>
@@ -179,7 +240,9 @@ Hiding an edge row does **not** leave a reserved gap:
 Result: every page shows the column titles; pages after the first show
 *Brought forward* with the value carried in; pages before the last show
 *Carried forward* with the value carried out; the first page has no brought-forward
-row and the last page has no carried-forward foot, and neither leaves a gap.
+row and the last page has no carried-forward foot, and neither leaves a gap. If
+the totals do not fit under the last item, the table breaks and the carry chain
+follows them onto the final page.
 
 ### What it renders
 
@@ -201,8 +264,8 @@ carried-forward value):**
 
 <img width="529" alt="Table header and footer on a continuation page" src="https://github.com/user-attachments/assets/0f559104-1327-4983-bfee-12125949563b" />
 
-**Last page — no *Carried forward* footer; the grand-total table takes over,
-sitting right after the last item:**
+**Last page — no *Carried forward* footer; the totals take over, sitting right
+after the last item:**
 
 <img width="529" alt="End of the table on the last page, without a footer, followed by the totals table" src="https://github.com/user-attachments/assets/cc623371-044d-4565-b809-1e01b825a1d3" />
 
@@ -217,6 +280,11 @@ sitting right after the last item:**
   arithmetic. Compute the cumulative values when generating the HTML.
 - Inside a `:-fs-first-fragment` / `:-fs-last-fragment` rule only `display` and
   `visibility` take effect; other properties are ignored with a warning.
+- Keep summary blocks that belong to the carry chain inside the table (see
+  above). The visual-test fixtures `invoice-multi-page.html`,
+  `invoice-multi-page-tall.html` and `invoice-multi-page-flush.html` in the
+  repository demonstrate the base machinery, the totals-inside pattern and the
+  flush edge, with the design rationale in their CSS comments.
 - See also: [`-fs-if-cut-off`](Cut-off-page-support) for content that varies on
   horizontally cut-off (shadow) pages, and
   [Custom CSS properties](Custom-CSS-properties) for the other `-fs-*` features.
