@@ -102,3 +102,6 @@ Background properties are validated and cleaned up in these classes:
 + `com.openhtmltopdf.css.parser.property.BackgroundPropertyBuilder` in core
 
 CSS property values after validation are fetched through `com.openhtmltopdf.css.style.CalculatedStyle.getBackgroundImages()` in core. Use your IDE's references function to follow usage. This section on background properties is referenced in the code at `com.openhtmltopdf.util.WebDocLocations.CSS_BACKGROUND_PROPERTIES` in core.
+## font-kerning
+
+`font-kerning: auto | normal | none` (inherited, initial `auto`), from version `1.1.101`. `normal` kerns, `none` does not, and `auto` follows `PdfRendererBuilder.useFontKerning` (off by default). See [[Fonts#kerning|Fonts › Kerning]] for which fonts are kerned.

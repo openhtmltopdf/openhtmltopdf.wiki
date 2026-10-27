@@ -91,6 +91,31 @@ This example shows using all four of the Noto Serif (by Google) font types:
 + As with SVG (above), `PdfRendererBuilder` also passes programatically added fonts to the MathML plugin, streams included from version `1.1.61`.
 + It is recommended that the STIX fonts package be used for MathML objects. [Download STIX fonts in TrueType format](https://github.com/danfickle/openhtmltopdf/issues/161#issuecomment-365844595).
 
+## Kerning
+Available from version `1.1.101` ([PR#261](https://github.com/openhtmltopdf/openhtmltopdf/pull/261)).
+
+Pair kerning moves the glyphs of pairs like `AV` or `To` closer together (or apart). Kerned text is measured, broken into lines and drawn with the kerning, so lines may wrap differently with it. It is **off by default**, so existing output does not change.
+
+Switch it on for the whole document with the builder:
+
+```java
+builder.useFontKerning(true);
+```
+
+or per element with the CSS `font-kerning` property (inherited):
+
+```css
+body  { font-kerning: normal; } /* kerned, whatever the builder says */
+.code { font-kerning: none; }   /* never kerned */
+```
+
+`font-kerning: auto` (the initial value) follows `useFontKerning`. Note that browsers kern `auto` text by default, so to match a browser either call `useFontKerning(true)` or set `font-kerning: normal`.
+
++ The kerning pairs come from the font's OpenType `GPOS` table (pair adjustment lookups of the `kern` feature) or, if it has none, from its TrueType `kern` table.
++ Only fonts with TrueType outlines (usually `.ttf`) added with `useFont` or `@font-face` are kerned. The built-in PDF fonts and OpenType fonts with CFF outlines are not.
++ Only left-to-right text is kerned; right-to-left text and list markers are not. No pair next to a soft hyphen is kerned.
++ The shrink-to-fit width (floats, inline blocks, table cells sized to their content) ignores kerning between words, so it can differ very slightly from the drawn text.
+
 ## Font performance tips
 + Prefer to programatically add fonts with the builder methods that take a ```File```. Providing a ```File``` directly means that the entire file may not have to be read to parse the font.
 + Always use a font metrics cache if performing multiple runs with the same fonts.

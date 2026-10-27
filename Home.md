@@ -15,7 +15,7 @@ next places to look.
 
 ## Fonts &amp; text
 
-- [[Fonts]] — registering and using fonts
+- [[Fonts]] — registering and using fonts, kerning
 - [[AutoFont]] — automatic font selection
 - [[Emoji Support]] — colour emoji rendering
 - [[Footnotes]] — CSS paged-media footnotes
