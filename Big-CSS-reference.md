@@ -104,4 +104,43 @@ Background properties are validated and cleaned up in these classes:
 CSS property values after validation are fetched through `com.openhtmltopdf.css.style.CalculatedStyle.getBackgroundImages()` in core. Use your IDE's references function to follow usage. This section on background properties is referenced in the code at `com.openhtmltopdf.util.WebDocLocations.CSS_BACKGROUND_PROPERTIES` in core.
 ## font-kerning
 
-`font-kerning: auto | normal | none` (inherited, initial `auto`), from version `1.1.101`. `normal` kerns, `none` does not, and `auto` follows `PdfRendererBuilder.useFontKerning` (off by default). See [[Fonts#kerning|Fonts › Kerning]] for which fonts are kerned.
+`font-kerning: auto | normal | none` (inherited, initial `auto`), from version `1.1.101`. `normal` kerns, `none` does not, and `auto` follows `PdfRendererBuilder.useFontKerning` (off by default). See [Fonts › Kerning](https://github.com/openhtmltopdf/openhtmltopdf/wiki/Fonts#kerning) for which fonts are kerned.
+
+## Page breaks: `break-before`, `break-after`, `break-inside`
+
+From version `1.1.107` ([#272](https://github.com/openhtmltopdf/openhtmltopdf/issues/272)) the CSS Fragmentation properties are supported. The CSS 2 `page-break-*` properties keep working: as in the specification, they are shorthands that set the matching `break-*` property, so whichever of the two spellings comes later in the cascade wins.
+
+| Property | Values | Initial | Inherited |
+|---|---|---|---|
+| `break-before`, `break-after` | `auto` \| `avoid` \| `always` \| `page` \| `left` \| `right` \| `avoid-page` \| `column` \| `avoid-column` | `auto` | no |
+| `break-inside` | `auto` \| `avoid` \| `avoid-page` \| `avoid-column` | `auto` | **yes** (see below) |
+| `page-break-before`, `page-break-after` | `auto` \| `always` \| `avoid` \| `left` \| `right` — `always` sets `page` | | |
+| `page-break-inside` | `auto` \| `avoid` | | |
+
++ `page` and `always` force a page break. `left` / `right` force one or two breaks so the box starts on a left / right page; the first page is a right page.
++ `avoid` and `avoid-page` avoid a page break. `avoid-column` only concerns columns and does not avoid page breaks.
++ `column` forces a column break inside a multi-column container and is ignored elsewhere. Avoiding breaks inside multi-column containers is not supported.
++ **`break-inside` inherits**, unlike in the specification, because `page-break-inside` always did in this project: an `avoid` on a `tbody` or a list also applies to its rows and items. Set `auto` on the children to stop that.
++ Not supported: `recto`, `verso`, `region`, `all`.
+
+````css
+h2 { break-before: page; break-after: avoid; }
+figure, tr { break-inside: avoid; }
+````
+
+### A block that avoids breaks but is taller than a page
+
+`break-inside: avoid` on a box that does not fit on the rest of the page moves it to the next page, even when it is taller than a whole page and is split there anyway. Chrome does the same, and the specification allows it, so the current page can be left almost empty ([#269](https://github.com/openhtmltopdf/openhtmltopdf/issues/269)). CSS has no "avoid only if it fits a page". The alternatives:
+
++ [`-fs-page-break-min-height`](https://github.com/openhtmltopdf/openhtmltopdf/wiki/Custom-CSS-properties#-fs-page-break-min-height-15cm) instead of `avoid`: the box moves only when less than that length would show on the current page, and a long box splits in place. The property inherits, so reset it to `0` on the children (openhtmltopdf only):
+  ````css
+  tbody.group { -fs-page-break-min-height: 3cm; }
+  tbody.group tr { -fs-page-break-min-height: 0; }
+  ````
++ Keep only the first few rows together, which behaves the same in browsers but never moves a short group as a whole:
+  ````css
+  tbody.group tr { break-inside: avoid; }
+  tbody.group tr:nth-child(-n+2) { break-after: avoid; }
+  ````
+
+The values are validated in `com.openhtmltopdf.css.parser.property.PrimitivePropertyBuilders` (`BreakBefore`, `BreakAfter`, `BreakInside` and the legacy `PageBreak*` shorthands) and read through `CalculatedStyle.isForcePageBreakBefore()`, `isForcePageBreakAfter()` and `isAvoidPageBreakInside()` in core.

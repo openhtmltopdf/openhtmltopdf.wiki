@@ -5,7 +5,7 @@ For carrying a running value (e.g. a running total) across the pages of such a t
 
 
 ### -fs-page-break-min-height: 1.5cm
-This property, which takes a length, will attempt to stop a block or block-like box sitting at the bottom of a page by itself. For example, if it is set to `2cm` for a table and only `1cm` of the table would fit on the page, a page break is inserted before the table to satisfy the constraint. This property is similar to the `orphans` property but takes a length rather than a number of lines and is applicable to a wider range of boxes such as tables.
+This property, which takes a length, will attempt to stop a block or block-like box sitting at the bottom of a page by itself. For example, if it is set to `2cm` for a table and only `1cm` of the table would fit on the page, a page break is inserted before the table to satisfy the constraint. This property is similar to the `orphans` property but takes a length rather than a number of lines and is applicable to a wider range of boxes such as tables. Unlike `break-inside: avoid`, it does not move a box that is taller than a page: such a box moves only when less than the given length would show, and otherwise splits in place. That makes it the tool for "keep together if it fits"; see [A block that avoids breaks but is taller than a page](https://github.com/openhtmltopdf/openhtmltopdf/wiki/Big-CSS-reference#a-block-that-avoids-breaks-but-is-taller-than-a-page). The property inherits, so reset it to `0` on children that should not get it.
 
 
 ### `-fs-border-rendering: no-bevel`

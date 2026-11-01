@@ -22,7 +22,7 @@ next places to look.
 
 ## CSS &amp; layout
 
-- [[Big CSS reference]] — supported CSS properties and values (colours, backgrounds, …)
+- [[Big CSS reference]] — supported CSS properties and values (colours, backgrounds, page breaks, …)
 - [[Custom CSS properties]] — the proprietary `-fs-*` properties
 - [[Page features]] — page size, margins and margin boxes
 - [[Cut off page support]] — content on horizontally cut-off (overflow) pages

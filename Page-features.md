@@ -93,7 +93,8 @@ body {
 page-after {
   /* Most page elements only work on block or block-like elements. */
   display: block;
-  /* Create a page break after this element. */
+  /* Create a page break after this element.
+   * From 1.1.107 also: break-after: page; */
   page-break-after: always;	
 }
 
@@ -116,7 +117,8 @@ page-inside-avoid {
   display:block;
   height: 750px;
   /* With page-break-inside the renderer will try (if possible) to 
-   * avoid page breaks inside an element. */
+   * avoid page breaks inside an element. From 1.1.107 also break-inside.
+   * See the Big CSS reference for what happens when it is taller than a page. */
   page-break-inside: avoid;
 }
 
@@ -374,6 +376,8 @@ Two defaults keep table headers attached to their rows:
 
 + *Since `1.1.78`:* a table whose first body row does not fit on the current page is moved to the next page as a whole. Previously the `thead` could be left stranded at the foot of a page with no body row beneath it (for `-fs-table-paginate` tables the repeated header additionally showed again on the next page).
 + *Since `1.1.79`:* the default stylesheet contains `thead { page-break-inside: avoid; }`, so a header row group is never split across a page boundary. To restore the old behavior, set `thead { page-break-inside: auto; }` in your own stylesheet.
++ *Since `1.1.106`* ([#271](https://github.com/openhtmltopdf/openhtmltopdf/issues/271)), for `-fs-table-paginate` tables: a row that starts exactly at the top of a continuation page is moved below the repeated header. Before, the header was missing on that page and the row was stretched by the header's height; with `border-collapse: collapse` this happened on almost every page after the second.
++ *Since `1.1.106`*, for collapsed borders: every page keeps room for the half of the outer border that sticks out above the repeated header and below the last row, as the first page already did. Continuation pages therefore hold the same number of rows as in Chrome, which can move one row of an existing document to the next page.
 
 ## Open issues
 + [#238](https://github.com/danfickle/openhtmltopdf/issues/238) ```page:last``` is not supported. Support could be complicated by the fact that empty pages are removed late in the rendering process.
