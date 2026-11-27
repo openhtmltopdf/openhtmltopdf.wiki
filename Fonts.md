@@ -121,6 +121,15 @@ body  { font-kerning: normal; } /* kerned, whatever the builder says */
 + Always use a font metrics cache if performing multiple runs with the same fonts.
 + Specify font families in the ```font-family``` style property from most used to least used. This will mean that lesser used fonts do not always have to be loaded (provided a font metrics cache is present). Take this example - ```font-family: 'english', 'chinese', 'korean';```. The Chinese font will only be loaded if there are characters in the document not present in the English font and the Korean font will not be loaded unless the characters aren't present in English or Chinese.
 
+### Built-in fonts and the PDFBox font cache
+
+The first time a PDF built-in font (Times, Helvetica, Courier, Symbol, ZapfDingbats) is drawn with in a JVM, PDFBox scans all system fonts and writes its font cache (`.pdfbox.cache` in the user's home directory). That takes from a few hundred milliseconds to seconds, once per JVM, or every start when the cache can't be kept (containers).
+
++ From version `1.1.126` a built-in font is only loaded when text is actually drawn with it: when the CSS asks for it (`serif`, `sans-serif`, `monospace`, `Helvetica`, ...) or for a character none of the other fonts has. A document that only uses fonts added through the builder or `@font-face` no longer triggers the scan. Before, every document did ([#40](https://github.com/openhtmltopdf/openhtmltopdf/issues/40)).
++ `builder.useStandard14Fonts(false)` (from `1.1.126`) leaves the built-in fonts out entirely, as PDF/A conformance does. A character none of your fonts has is then drawn as `#`, and text whose `font-family` names none of your fonts is left out, so give `body` one of your fonts. Checkbox, radio and other form controls still use Helvetica and ZapfDingbats.
++ To pay for the scan at startup instead of on the first document: `org.apache.pdfbox.pdmodel.font.FontMappers.instance().getFontBoxFont("", null);`
++ To keep the cache somewhere that survives, for example baked into a container image: `-Dpdfbox.fontcache=/path/to/dir`.
+
 ## Java2D font handling
 + Currently, Java2D only supports ttf files. They can be specified programatically or via `@font-face` blocks. If you want to use fonts from the environment: `builder.useEnvironmentFonts(true)`. Be careful with environment fonts, you may get different results depending on what fonts are available.
 
