@@ -106,6 +106,10 @@ CSS property values after validation are fetched through `com.openhtmltopdf.css.
 
 `font-kerning: auto | normal | none` (inherited, initial `auto`), from version `1.1.101`. `normal` kerns, `none` does not, and `auto` follows `PdfRendererBuilder.useFontKerning` (off by default). See [Fonts › Kerning](https://github.com/openhtmltopdf/openhtmltopdf/wiki/Fonts#kerning) for which fonts are kerned.
 
+## image-orientation
+
+`image-orientation: from-image | none` (inherited, initial `from-image`), from version `1.1.125`. With `from-image`, JPEG images are turned and mirrored as their EXIF orientation says, as in browsers: a photo taken in portrait shows upright, and its width and height are those of the upright image. `none` shows the image as stored. Applies to `<img>`, background images and `list-style-image`, in PDF and Java2D output. Only JPEG files are read for an orientation. Before `1.1.125` the EXIF orientation was ignored, as with `none` ([#82](https://github.com/openhtmltopdf/openhtmltopdf/issues/82)).
+
 ## Page breaks: `break-before`, `break-after`, `break-inside`
 
 From version `1.1.107` ([#272](https://github.com/openhtmltopdf/openhtmltopdf/issues/272)) the CSS Fragmentation properties are supported. The CSS 2 `page-break-*` properties keep working: as in the specification, they are shorthands that set the matching `break-*` property, so whichever of the two spellings comes later in the cascade wins.
