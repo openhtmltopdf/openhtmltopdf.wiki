@@ -139,6 +139,7 @@ This project is now able to produce PDF documents which are accessible to screen
 + Avoid using `table` elements for layout. Instead, if desiring a table based layout, use a `div` with `display: table`, `display: table-row`, etc.
 + Avoid, if possible, images over two or more pages.
 + Nest header levels correctly (`h1`, `h2`, etc).
++ Mark a table of contents with `role="doc-toc"`, usually on a `nav` around its list. *Since `1.1.128`* ([#158](https://github.com/openhtmltopdf/openhtmltopdf/issues/158)) a list inside such an element is tagged `TOC` with `TOCI` items instead of `L` with `LI`; a nested list becomes a nested `TOC`.
 + This implementation does not yet cover form controls, such as the `input` element.
 
 ## Testing

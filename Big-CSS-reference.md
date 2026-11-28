@@ -110,6 +110,19 @@ CSS property values after validation are fetched through `com.openhtmltopdf.css.
 
 `image-orientation: from-image | none` (inherited, initial `from-image`), from version `1.1.125`. With `from-image`, JPEG images are turned and mirrored as their EXIF orientation says, as in browsers: a photo taken in portrait shows upright, and its width and height are those of the upright image. `none` shows the image as stored. Applies to `<img>`, background images and `list-style-image`, in PDF and Java2D output. Only JPEG files are read for an orientation. Before `1.1.125` the EXIF orientation was ignored, as with `none` ([#82](https://github.com/openhtmltopdf/openhtmltopdf/issues/82)).
 
+## object-fit, object-position
+
+`object-fit: fill | contain | cover | none | scale-down` (not inherited, initial `fill`) and `object-position` (not inherited, initial `50% 50%`), from version `1.1.129` ([#309](https://github.com/openhtmltopdf/openhtmltopdf/pull/309)). They size and place the content of an `<img>` within its content box, as in browsers. Content that sticks out of the box (`cover`, `none`, or an `object-position` that moves it out) is clipped to the content box. `object-position` is written like a single `background-position`: keywords, percentages and lengths, with one or two values.
+
++ Applies to raster images, in PDF and Java2D output, and to PDF pages in `<img>` (PDF output).
++ For a PDF page, `fill` keeps the earlier behaviour: in a box of another shape the page keeps its aspect ratio and sits at the top left. It is not stretched. Use `contain` to center it.
++ Not supported: SVG in `<img>` (it scales by its own `viewBox` and `preserveAspectRatio`), and the three- and four-value syntax (`right 10px top 5px`).
+
+````css
+img.thumbnail { width: 120px; height: 120px; object-fit: cover; }
+img.page { width: 100%; height: 10cm; object-fit: contain; object-position: top; }
+````
+
 ## Page breaks: `break-before`, `break-after`, `break-inside`
 
 From version `1.1.107` ([#272](https://github.com/openhtmltopdf/openhtmltopdf/issues/272)) the CSS Fragmentation properties are supported. The CSS 2 `page-break-*` properties keep working: as in the specification, they are shorthands that set the matching `break-*` property, so whichever of the two spellings comes later in the cascade wins.
