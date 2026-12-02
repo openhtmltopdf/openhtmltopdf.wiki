@@ -238,6 +238,7 @@ From version `1.1.107` ([#272](https://github.com/openhtmltopdf/openhtmltopdf/is
 + `avoid` and `avoid-page` avoid a page break. `avoid-column` only concerns columns and does not avoid page breaks.
 + `column` forces a column break inside a multi-column container and is ignored elsewhere. Avoiding breaks inside multi-column containers is not supported.
 + **`break-inside` inherits**, unlike in the specification, because `page-break-inside` always did in this project: an `avoid` on a `tbody` or a list also applies to its rows and items. Set `auto` on the children to stop that.
++ *Since `1.2.2`* ([#313](https://github.com/openhtmltopdf/openhtmltopdf/pull/313)): `avoid` also works inside a box that was moved to the next page as a whole, e.g. a table moved because its first row did not fit, or a `div` moved by `orphans`. Before, every box inside the moved one could be split.
 + Not supported: `recto`, `verso`, `region`, `all`.
 
 ````css
