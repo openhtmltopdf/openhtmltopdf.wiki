@@ -87,6 +87,24 @@ public class SimpleUsage
 }
 ````
 
+### SIZE OF A CSS PIXEL
+*Since `1.2.4`* ([#314](https://github.com/openhtmltopdf/openhtmltopdf/pull/314)). By default a CSS pixel is 1/96 inch (0.75pt), as in browsers. `useDotsPerPixel(int)` changes that size. The renderer works at 26.67 dots per point, so one `px` measures `dotsPerPixel / 26.67` points:
+
+| `dotsPerPixel` | 1px | Note |
+| --- | --- | --- |
+| 20 (default) | 0.75pt | 96 px per inch, same output as without the setting |
+| 16 | 0.6pt | a smaller pixel, as some other HTML to PDF tools use |
+
+A lower value draws everything given in `px` smaller, so more pixels fit across a page. The value is a whole number of at least 1, so the pixel size changes in steps of 5% of the default.
+
+````java
+PdfRendererBuilder builder = new PdfRendererBuilder();
+builder.useDotsPerPixel(16); // 1px = 0.6pt
+````
+
++ Absolute units (`pt`, `mm`, `cm`, `in`) keep their physical size. An `@page` size or margin given in them does not change, so the default A4 page stays A4. A page size or margin in `px` does change.
++ Raster images and SVGs are sized in pixels, so they follow the setting. A PDF embedded with `<img>` keeps the size of its page.
+
 ### SUPPORT FOR BI-DIRECTIONAL (RTL) AND SHAPED TEXT
 ````java
 // Add these imports (and remember the rtl-support maven module).
