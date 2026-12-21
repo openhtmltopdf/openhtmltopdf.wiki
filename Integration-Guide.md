@@ -192,6 +192,9 @@ builder.useProtocolsStreamImplementation(uri -> buildFSStreamForS3("images", uri
 <img src="s3image:test.jpg" alt="..."/>
 ````
 
+### RENDER LIMITS
+Every render has limits on pages, resource size and time, image pixels, document depth and layout retries, so that a crafted document can not hang a thread or exhaust the heap. See [[Render limits]] for the defaults and how to change them with `builder.useRenderLimits(...)`.
+
 ### CACHE BETWEEN RUNS (REMOVED)
 IMPORTANT (1): This cache system should now be considered deprecated as it is not thread safe. It will be replaced with a simple byte array cache system in the future.
 

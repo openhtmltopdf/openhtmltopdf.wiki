@@ -12,6 +12,7 @@ next places to look.
 - [[FAQ - Tips]] — common questions and practical advice
 - [[Testing Your PDF Document Output]] — how to verify what you produce
 - [[Logging]] — configuring log output
+- [[Render limits]] — capping pages, resources, depth and layout work per render
 
 ## Fonts &amp; text
 
