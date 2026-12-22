@@ -180,7 +180,7 @@ A logical property and the physical property it maps to share one value: whichev
 
 ## image-orientation
 
-`image-orientation: from-image | none` (inherited, initial `from-image`), from version `1.1.125`. With `from-image`, JPEG images are turned and mirrored as their EXIF orientation says, as in browsers: a photo taken in portrait shows upright, and its width and height are those of the upright image. `none` shows the image as stored. Applies to `<img>`, background images and `list-style-image`, in PDF and Java2D output. Only JPEG files are read for an orientation. Before `1.1.125` the EXIF orientation was ignored, as with `none` ([#82](https://github.com/openhtmltopdf/openhtmltopdf/issues/82)).
+`image-orientation: from-image | none` (inherited, initial `from-image`), from version `1.1.125`. With `from-image`, JPEG images (and PNG images from version `1.3.2`) are turned and mirrored as their EXIF orientation says, as in browsers: a photo taken in portrait shows upright, and its width and height are those of the upright image. `none` shows the image as stored. Applies to `<img>`, background images and `list-style-image`, in PDF and Java2D output. In a PNG the orientation is read from the `eXIf` chunk, which must come before the image data ([#329](https://github.com/openhtmltopdf/openhtmltopdf/pull/329)). Other formats are shown as stored. That includes WebP, as in Chrome (Safari turns WebP images). Before `1.1.125` the EXIF orientation was ignored, as with `none` ([#82](https://github.com/openhtmltopdf/openhtmltopdf/issues/82)).
 
 ## object-fit, object-position
 

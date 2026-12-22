@@ -273,6 +273,23 @@ If using MathML plugin, you can use a doctype containing both XHTML and MathML c
 ````
 All other doctypes will be ignored.
 
+### IMAGE FORMATS (WEBP)
+JPEG, PNG, GIF and BMP images work out of the box, TIFF from Java 9.
+
+*Since `1.3.1`* ([#328](https://github.com/openhtmltopdf/openhtmltopdf/pull/328)) PDF output also embeds images in any other format that an ImageIO plugin on the classpath can read. For WebP, add the TwelveMonkeys plugin; no code is needed:
+
+````xml
+<dependency>
+  <groupId>com.twelvemonkeys.imageio</groupId>
+  <artifactId>imageio-webp</artifactId>
+  <version>3.15.3</version>
+</dependency>
+````
+
++ Works for `<img>`, background images and data URIs, with transparency.
++ Such an image is decoded and embedded losslessly, so a lossy WebP photo can take more space in the PDF than its file. JPEG images are embedded as they are.
++ Of an animated WebP the first frame is shown.
+
 ### SVG AND MATHML SUPPORT
 Add the appropriate maven module and include this line in your builder code for SVG support.
 ````java
