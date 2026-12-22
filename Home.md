@@ -24,6 +24,7 @@ next places to look.
 ## CSS &amp; layout
 
 - [[Big CSS reference]] — supported CSS properties and values (colours, backgrounds, page breaks, …)
+- [[Flexbox]] — `display: flex`: supported properties, page breaks and limits (from `1.4.0`)
 - [[Custom CSS properties]] — the proprietary `-fs-*` properties
 - [[Page features]] — page size, margins and margin boxes
 - [[Cut off page support]] — content on horizontally cut-off (overflow) pages

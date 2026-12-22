@@ -223,6 +223,10 @@ From version `1.2.0` a string is a valid `list-style-type` and in the `list-styl
 
 From version `1.2.0`, `width` takes `fit-content`, `min-content` and `max-content`. The box shrinks to its content like a float: `min-content` to the widest word or unbreakable piece, `max-content` to the content without line breaks, `fit-content` to the content but no wider than the available width. A block in the flow then centers with `margin: 0 auto` and sits at the right in right-to-left text. For tables they behave like `auto`. Not supported in `min-width` and `max-width`.
 
+## Flexbox
+
+`display: flex` and `inline-flex`, from version `1.4.0`: see [[Flexbox]].
+
 ## Page breaks: `break-before`, `break-after`, `break-inside`
 
 From version `1.1.107` ([#272](https://github.com/openhtmltopdf/openhtmltopdf/issues/272)) the CSS Fragmentation properties are supported. The CSS 2 `page-break-*` properties keep working: as in the specification, they are shorthands that set the matching `break-*` property, so whichever of the two spellings comes later in the cascade wins.
