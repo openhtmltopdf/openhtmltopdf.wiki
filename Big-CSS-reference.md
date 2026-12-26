@@ -195,6 +195,22 @@ img.thumbnail { width: 120px; height: 120px; object-fit: cover; }
 img.page { width: 100%; height: 10cm; object-fit: contain; object-position: top; }
 ````
 
+## box-shadow
+
+`box-shadow: none | <shadow>#` (not inherited). Each shadow is `offset-x offset-y [blur] [spread] [color]`; without a color it is the text's color. The first shadow is on top. A shadow is only painted outside the border box, so it does not show through a transparent background.
+
+````css
+.card { border-radius: 8px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 20px rgba(0, 0, 0, 0.2); }
+````
+
++ Shadows without a blur are supported from version `1.1.93` ([#229](https://github.com/openhtmltopdf/openhtmltopdf/pull/229)).
++ Shadows with a **blur** are supported from version `1.5.0` ([#333](https://github.com/openhtmltopdf/openhtmltopdf/pull/333)). Before, they were left out. In a PDF they are drawn without a bitmap, so they stay smooth at any zoom. Boxes of the same size, corners and blur share the data of the shadow, some 2 to 4 KB.
++ Also from `1.5.0`, the rounded corners of a shadow grow and shrink with its spread, as in browsers.
++ PDF/A-1 forbids transparency: there, shadows with a blur are left out and a warning is logged. PDF/A-2 and PDF/A-3 allow them.
++ Not supported: `inset` shadows, which are not painted.
+
+`filter: blur()` is not supported: PDF has no blur, so the content would have to be turned into an image.
+
 ## text-decoration-style, text-decoration-thickness
 
 From version `1.2.0`. `text-decoration-style: solid | double | dotted | dashed | wavy` and `text-decoration-thickness: auto | from-font | <length> | <percentage>` (a percentage is of `1em`), both not inherited. The `text-decoration` shorthand sets them too, and resets them when it leaves them out: `text-decoration: underline wavy #c00 2px`. Not supported: `text-decoration-skip-ink` (the line is drawn through descenders).
@@ -207,7 +223,7 @@ Also from `1.2.0`, `white-space: nowrap` keeps a line whole across inline elemen
 
 ## text-shadow
 
-`text-shadow: none | <shadow>#` (inherited), from version `1.2.0`. Each shadow is `offset-x offset-y [blur] [color]`; without a color it is the text's color. The first shadow is on top. The shadows are copies of the text drawn below it; in tagged PDF (PDF/UA) they are artifacts, so the text is not read or extracted twice. Blur is not supported (as for `box-shadow`): the shadow is drawn sharp.
+`text-shadow: none | <shadow>#` (inherited), from version `1.2.0`. Each shadow is `offset-x offset-y [blur] [color]`; without a color it is the text's color. The first shadow is on top. The shadows are copies of the text drawn below it; in tagged PDF (PDF/UA) they are artifacts, so the text is not read or extracted twice. Blur is not supported (unlike for [`box-shadow`](#box-shadow)): the shadow is drawn sharp.
 
 ## Transforms: translate, rotate, scale
 
